@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  database:
+    image: mysql:8.0
+    container_name: shop_database
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    
+    environment:
+      MYSQL_ROOT_PASSWORD: password123
+      MYSQL_DATABASE: shop_db
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - db_data:/var/lib/mysql
+
+  backend:
+    build: ./backend
+    container_name: shop_backend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - database
+    restart: always 
+
+  frontend:
+    build: ./frontend
+    container_name: shop_frontend
+    ports:
+      - "8080:80" 
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
