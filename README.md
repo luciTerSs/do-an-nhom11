@@ -1,6 +1,6 @@
 # 🛒 TechStore11 - Đồ Án Nhóm 11
 
-Trang web thương mại điện tử bán thiết bị công nghệ hiện đại, được triển khai hoàn chỉnh trên hạ tầng Cloud Azure.
+Trang web thương mại điện tử bán thiết bị công nghệ hiện đại, được xây dựng và triển khai hoàn chỉnh trên hạ tầng Cloud Azure, Docker & Docker Compose.
 
 ## 🔗 Link Website Chính Thức
 🚀 **Xem trực tiếp tại đây:** [https://techstore11.uk](https://techstore11.uk)
